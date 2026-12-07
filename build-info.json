@@ -1,10 +1,13 @@
 {
-  "build": "2026-11-20-cabin-town-visits",
-  "title": "Cabin conversations and local workshops",
+  "build": "2026-12-07-court-lane",
+  "title": "Court Lane pickup and street conversations",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "937e182ddc28a995d35ce45a57ebe619a2cc31d15a632ead5cb59de548521354",
-  "pck_bytes": 380184516,
+  "pck_sha256": "e207bf70e8b24b38fa22faef6ba8dd542570a127ce73f53388431260aadfd225",
+  "pck_bytes": 380227512,
   "features": [
+    "Return Kai's ball outside the caf\u00e9 or join from the Town map to play three rounds of pickup basketball",
+    "A live neighborhood court with two- and three-point shots, shot timing, rematches and a saved personal best",
+    "Street conversations, local activities and directions in Seabrook, Pinecrest, Northhaven and Alderfield",
     "First-person cabin walks and branching conversations with three seated passengers",
     "Recessed aircraft windows, refitted seats, seatbelt chimes and propeller ambience",
     "A local host, hands-on activity and travel journal stamp in each of the five towns",
