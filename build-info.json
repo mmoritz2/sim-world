@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-08-town-friends",
-  "title": "Town friends and drop-in games",
+  "build": "2026-12-08-willow-light",
+  "title": "Willow Bay scenery and lighting",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "9d81bcc51002da3552f740154185975196b1c670e8452ec63fa93e399640aa9b",
-  "pck_bytes": 380274868,
+  "pck_sha256": "ee04da5afc08e0167d812fa59330b676ab03afbf34ff60b1cc05802685084db8",
+  "pck_bytes": 380295828,
   "features": [
+    "Explore Lake Willow's new timber pier, reed beds and water lilies under a wooded ridge",
+    "See rippling reflections on desktop, more depth in the sky and warmer pools of light in the night market",
+    "Find projecting shop signs, striped awnings, window gardens and cafe terraces across all four regional towns",
     "Meet five groups of local friends who invite you to spend time together and remember previous conversations",
     "Dance relay, Find the pearl, Picnic rush and Candid camera with keyboard and touch controls",
     "Live musicians, market staff, shopping customers, caf\u00e9 companions and spontaneous sidewalk encounters",
