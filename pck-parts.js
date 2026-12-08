@@ -31,6 +31,8 @@
 				s: segment.s,
 				url: segment.h ? 'index.pck.' + segment.h : null,
 				hash: segment.h,
+				wire: segment.gz,
+				raw: segment.raw,
 				data: segment.d,
 			}));
 		}
@@ -61,11 +63,13 @@
 	async function fromCache(cache, segment) {
 		if (!cache) return null;
 		try {
-			const hit = await cache.match(segment.url);
+			// Cache decompressed chunks under the previous format's hash so
+			// installed copies can upgrade without redownloading shared art.
+			const hit = await cache.match(cacheKey(segment));
 			if (!hit) return null;
 			const bytes = new Uint8Array(await hit.arrayBuffer());
 			if (bytes.length === segment.s) return bytes;
-			cache.delete(segment.url).catch(() => {});
+			cache.delete(cacheKey(segment)).catch(() => {});
 		} catch (error) {
 			// Unreadable cache: download instead.
 		}
@@ -80,14 +84,25 @@
 		return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('').startsWith(segment.hash);
 	}
 
+	function cacheKey(segment) {
+		return segment.raw ? 'index.pck.' + segment.raw : segment.url;
+	}
+
 	async function download(segment, attempt) {
 		// A retry skips the HTTP cache in case it holds a broken copy.
 		const response = await realFetch(segment.url, attempt ? { cache: 'reload' } : undefined);
 		if (!response.ok) throw new Error('HTTP ' + response.status);
 		const bytes = new Uint8Array(await response.arrayBuffer());
-		if (bytes.length !== segment.s) throw new Error('got ' + bytes.length + ' of ' + segment.s + ' bytes');
+		if (bytes.length !== (segment.wire || segment.s)) throw new Error('incomplete download');
 		if (!(await matchesName(bytes, segment))) throw new Error('damaged download');
-		return bytes;
+		if (!segment.wire) return bytes;
+		if (typeof DecompressionStream === 'undefined') throw new Error('browser needs gzip support');
+		const stream = new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));
+		const decoded = new Uint8Array(await new Response(stream).arrayBuffer());
+		if (decoded.length !== segment.s || !(await matchesName(decoded, { hash: segment.raw }))) {
+			throw new Error('damaged game data');
+		}
+		return decoded;
 	}
 
 	async function getSegment(cache, segment) {
@@ -102,10 +117,10 @@
 			if (attempt) await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY * attempt));
 			try {
 				const bytes = await download(segment, attempt);
-				window.simWorldStored.fetched += bytes.length;
+				window.simWorldStored.fetched += segment.wire || bytes.length;
 				if (cache) {
 					try {
-						cache.put(segment.url, new Response(bytes)).catch(() => {});
+						cache.put(cacheKey(segment), new Response(bytes)).catch(() => {});
 					} catch (error) {
 						// Not cached this time: fine, it was downloaded.
 					}
@@ -122,7 +137,7 @@
 	async function tidy(cache, segments) {
 		if (!cache) return;
 		try {
-			const keep = new Set(segments.map((segment) => segment.url).filter(Boolean));
+			const keep = new Set(segments.map(cacheKey).filter(Boolean));
 			for (const request of await cache.keys()) {
 				if (!keep.has(request.url.slice(request.url.lastIndexOf('/') + 1))) await cache.delete(request);
 			}
@@ -147,7 +162,7 @@
 		}
 		const notice = typeof document !== 'undefined' && document.getElementById('status-notice');
 		if (!notice) return;
-		notice.textContent = 'The game data could not be downloaded. Check your connection, then reload the page.';
+		notice.textContent = typeof DecompressionStream === 'undefined' ? 'Update your browser to load compressed game data.' : 'The game data could not be downloaded. Check your connection, then reload the page.';
 		notice.style.display = 'block';
 		const progress = document.getElementById('status-progress');
 		if (progress) progress.style.display = 'none';
