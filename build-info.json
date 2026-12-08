@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-08-willow-bean",
-  "title": "Willow Bay \u2022 Willow & Bean and smoother streets",
+  "build": "2026-12-08-town-stride",
+  "title": "Willow Bay \u2022 A walk through Willow Bay",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "94757f6e1f054ab22c96e782e0a29c3e40dd4a510c4c1a02584661ba597a5ecd",
-  "pck_bytes": 356303708,
+  "pck_sha256": "7ef33793f859970abeda042aba8aeae14fd71efa2a6265b23421e3280b77467f",
+  "pck_bytes": 356310140,
   "features": [
+    "Hold Z to stroll or Shift to sprint. Footsteps follow the planted foot",
+    "More natural eye contact, passing smiles and nods, with refined skin, hair and eye shading",
+    "Faster interaction checks in town and more space to pass Kai outside the caf\u00e9",
     "Watch espresso flow into the cup at Willow & Bean, with a new twin-group machine and hand-drawn menus",
     "Choose Performance or Detail in Settings, with Performance selected automatically for software rendering",
     "Residents move their hands more naturally as they shift their weight",
@@ -38,5 +41,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 272941427
+  "pck_transfer_bytes": 272950599
 }
