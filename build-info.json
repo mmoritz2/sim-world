@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-08-whole-life",
-  "title": "Willow Bay \u2022 A whole life",
+  "build": "2026-12-08-childhood",
+  "title": "Willow Bay \u2022 Growing up in town",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "812be8c40a4fe5a830aed876cdf973be0157bb2a72a2412d19402ee5ee64ca0c",
-  "pck_bytes": 357815388,
+  "pck_sha256": "56efd350b5cb86e7ce2761ce16d2b8cd7fc06d800899096102e38f726e0f817a",
+  "pck_bytes": 357855200,
   "features": [
+    "Grow up in the open town from a baby in Mom\u2019s arms through age 18",
+    "Go to daycare and school on foot, meet teachers and play classroom activities",
+    "Parent care, guided walks and saved birthdays at home",
     "Play from the crib to age 90 in ten saved chapters",
     "100 activities, a memory album and skill rewards that carry into town",
     "A family gathering and a personal farewell at the end of life",
@@ -47,5 +50,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 274446796
+  "pck_transfer_bytes": 274482018
 }
