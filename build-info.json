@@ -1,10 +1,14 @@
 {
-  "build": "2026-12-08-fast-bay",
-  "title": "Willow Bay \u2022 Portraits and faster loading",
+  "build": "2026-12-08-willow-bean",
+  "title": "Willow Bay \u2022 Willow & Bean and smoother streets",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "cef4615da9ad9cdb0088553457f46a44d0d9e38025911284b451799a2ec455f1",
-  "pck_bytes": 356291680,
+  "pck_sha256": "94757f6e1f054ab22c96e782e0a29c3e40dd4a510c4c1a02584661ba597a5ecd",
+  "pck_bytes": 356303708,
   "features": [
+    "Watch espresso flow into the cup at Willow & Bean, with a new twin-group machine and hand-drawn menus",
+    "Choose Performance or Detail in Settings, with Performance selected automatically for software rendering",
+    "Residents move their hands more naturally as they shift their weight",
+    "Improved movement around doors and the lighthouse cottage, with less offscreen rendering in the caf\u00e9",
     "See finer facial contours, skin tones, eyes and hair, with the creator opening on your portrait",
     "Watch clouds cast moving shade over Willow Bay",
     "Load a smaller download and prebuilt terrain, with adaptive 3D resolution during slow frames",
@@ -34,5 +38,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 272929619
+  "pck_transfer_bytes": 272941427
 }
