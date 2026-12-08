@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-08-town-light",
-  "title": "Willow Bay \u2022 Market Street in bloom",
+  "build": "2026-12-08-whole-life",
+  "title": "Willow Bay \u2022 A whole life",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "f1a1c6fbc86a63ae07bba86fd01141a55d43a1c17058fb4b7a3b762774dce676",
-  "pck_bytes": 357760356,
+  "pck_sha256": "812be8c40a4fe5a830aed876cdf973be0157bb2a72a2412d19402ee5ee64ca0c",
+  "pck_bytes": 357815388,
   "features": [
+    "Play from the crib to age 90 in ten saved chapters",
+    "100 activities, a memory album and skill rewards that carry into town",
+    "A family gathering and a personal farewell at the end of life",
     "Street trees and iron tree grates on the promenade and in the regional towns",
     "Refined character portraits, clothing and reflected street light",
     "More efficient drawing of distant objects and shadows in the browser",
@@ -44,5 +47,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 274400760
+  "pck_transfer_bytes": 274446796
 }
