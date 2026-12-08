@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-07-court-lane",
-  "title": "Court Lane pickup and street conversations",
+  "build": "2026-12-08-town-friends",
+  "title": "Town friends and drop-in games",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "e207bf70e8b24b38fa22faef6ba8dd542570a127ce73f53388431260aadfd225",
-  "pck_bytes": 380227512,
+  "pck_sha256": "9d81bcc51002da3552f740154185975196b1c670e8452ec63fa93e399640aa9b",
+  "pck_bytes": 380274868,
   "features": [
+    "Meet five groups of local friends who invite you to spend time together and remember previous conversations",
+    "Dance relay, Find the pearl, Picnic rush and Candid camera with keyboard and touch controls",
+    "Live musicians, market staff, shopping customers, caf\u00e9 companions and spontaneous sidewalk encounters",
     "Return Kai's ball outside the caf\u00e9 or join from the Town map to play three rounds of pickup basketball",
     "A live neighborhood court with two- and three-point shots, shot timing, rematches and a saved personal best",
     "Street conversations, local activities and directions in Seabrook, Pinecrest, Northhaven and Alderfield",
