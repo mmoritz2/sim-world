@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-08-willow-light",
-  "title": "Willow Bay scenery and lighting",
+  "build": "2026-12-08-character-craft",
+  "title": "Willow Bay \u2022 People, cars and interiors",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "ee04da5afc08e0167d812fa59330b676ab03afbf34ff60b1cc05802685084db8",
-  "pck_bytes": 380295828,
+  "pck_sha256": "13748ff21007aeca2c5569ae04b761f4c05f79e89a3b17dba21335fbdc3d71ee",
+  "pck_bytes": 383694112,
   "features": [
+    "Watch characters lean into turns, settle after a run and use more expressive faces in conversation",
+    "See Willow Bay reflected in car windows, paint and polished alloy wheels",
+    "Meet chatting guests at Bay Bites and explore the new apartment, caf\u00e9 and vacation room details",
     "Explore Lake Willow's new timber pier, reed beds and water lilies under a wooded ridge",
     "See rippling reflections on desktop, more depth in the sky and warmer pools of light in the night market",
     "Find projecting shop signs, striped awnings, window gardens and cafe terraces across all four regional towns",
