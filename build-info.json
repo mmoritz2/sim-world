@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-09-school-day",
-  "title": "Willow Bay \u2022 School friends",
+  "build": "2026-12-09-harbour-tide",
+  "title": "Willow Bay \u2022 The harbour tide",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "b8121b03d9cb2655940e333ddb5a529189e85fe7d22439890e37dc19297d212d",
-  "pck_bytes": 357889740,
+  "pck_sha256": "09696c5dcc3681ef3ab8a8af75606147cfd669ada22ed00b1ff103c253ed120c",
+  "pck_bytes": 358713504,
   "features": [
+    "Experiment with a working model of Willow Bay dock at school, and save high and low waterlines in your notebook",
+    "The bay water, boats, buoys, mooring lines and dock tide gauge follow the town clock",
+    "Classmates turn to whisper, teachers move between the board and the desks, and the school bell sounds at recess",
     "Sit beside Kit or Jo and take part in age-specific classroom lessons",
     "Play three-way catch on the playground and make friendships that last across birthdays",
     "Invite a school friend home, answer the door and play charades together",
@@ -53,5 +56,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 274522428
+  "pck_transfer_bytes": 275343980
 }
