@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-08-childhood",
-  "title": "Willow Bay \u2022 Growing up in town",
+  "build": "2026-12-09-school-day",
+  "title": "Willow Bay \u2022 School friends",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "56efd350b5cb86e7ce2761ce16d2b8cd7fc06d800899096102e38f726e0f817a",
-  "pck_bytes": 357855200,
+  "pck_sha256": "b8121b03d9cb2655940e333ddb5a529189e85fe7d22439890e37dc19297d212d",
+  "pck_bytes": 357889740,
   "features": [
+    "Sit beside Kit or Jo and take part in age-specific classroom lessons",
+    "Play three-way catch on the playground and make friendships that last across birthdays",
+    "Invite a school friend home, answer the door and play charades together",
     "Grow up in the open town from a baby in Mom\u2019s arms through age 18",
     "Go to daycare and school on foot, meet teachers and play classroom activities",
     "Parent care, guided walks and saved birthdays at home",
@@ -50,5 +53,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 274482018
+  "pck_transfer_bytes": 274522428
 }
