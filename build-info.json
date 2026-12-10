@@ -1,10 +1,12 @@
 {
-  "build": "2026-12-09-school-walks",
-  "title": "Willow Bay \u2022 Walk with me",
+  "build": "2026-12-10-school-groups",
+  "title": "Willow Bay \u2022 After the bell",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "4df64d7a6192b9613964ed649ec16eabf85cbdfba0088c50d47b306038304353",
-  "pck_bytes": 359541120,
+  "pck_sha256": "a6e4ed9fc03383942a7eb44ca6d268e01fe05512323d508734400082472f4a4e",
+  "pck_bytes": 369278504,
   "features": [
+    "Meet Mina, Ash, Leo and Bea, with individual conversations, clothes and friendships that carry over",
+    "Join two groups after the school bell for sketches, handclaps or I spy before walking back to the apartments",
     "Meet Kit and Jo on their walk to school, accept a sidewalk invitation and walk beside them through the gate",
     "After the bell, sketch the Reading Room window with Kit or play handclaps with Jo on the Willow Caf\u00e9 terrace",
     "Fitted school bags, individual clothes and walking speeds, smooth cornering and glances toward a walking companion",
@@ -59,5 +61,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 276172523
+  "pck_transfer_bytes": 283346400
 }
