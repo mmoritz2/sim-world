@@ -214,6 +214,24 @@
 		return { manifest, segments, cache, knownKeys, stats };
 	}
 
+	// A cache transaction can await disk while another chunk is being hashed or copied.
+	// Finish in-flight jobs before a failed attempt hands its buffer to the fallback.
+	async function eachChunk(items, visit) {
+		let next = 0;
+		let failure;
+		async function work() {
+			while (!failure && next < items.length) {
+				try {
+					await visit(items[next++]);
+				} catch (error) {
+					failure = error;
+				}
+			}
+		}
+		await Promise.all(Array.from({ length: Math.min(PARALLEL, items.length) }, work));
+		if (failure) throw failure;
+	}
+
 	// Exports can reorder intact models into different chunks. A player who cached
 	// the preceding release can reconstruct those chunks from the art they already have.
 	async function restoreUpdate(plan, contents) {
@@ -242,12 +260,12 @@
 			stats.updating = true;
 			stats.expectedFetch = update.bytes;
 			stats.fetched += bytes.byteLength;
-			for (const [key, size, spans] of recipe.sources) {
+			await eachChunk(recipe.sources, async ([key, size, spans]) => {
 				const cached = await fromCache(cache, { url: 'index.pck.' + key, s: size });
 				if (!cached) throw new Error('Previous game data was evicted');
 				place(cached, spans);
 				stats.kept += cached.length;
-			}
+			});
 			const extra = recipe.supplement;
 			if (extra && extra.size) {
 				const encoded = await realFetch(extra.file);
@@ -261,11 +279,11 @@
 				stats.fetched += packed.byteLength;
 			}
 			let verified = true;
-			for (const segment of segments) {
+			await eachChunk(segments, async (segment) => {
 				if (segment.data !== undefined) {
 					const inline = await getSegment(null, segment, null, stats);
 					contents.set(inline, segment.o);
-					continue;
+					return;
 				}
 				const restored = contents.subarray(segment.o, segment.o + segment.s);
 				if (!(await matchesName(restored, { hash: segment.raw || segment.hash }))) {
@@ -273,18 +291,19 @@
 					const key = cacheKey(segment);
 					if (knownKeys.has(key)) await cache.delete(key);
 				}
-			}
+			});
 			if (!verified) throw new Error('Game update did not match');
-			for (const segment of segments) {
-				if (!segment.url || knownKeys.has(cacheKey(segment))) continue;
+			let storageFull = false;
+			await eachChunk(segments, async (segment) => {
+				if (storageFull || !segment.url || knownKeys.has(cacheKey(segment))) return;
 				const restored = contents.subarray(segment.o, segment.o + segment.s);
 				try {
 					await cache.put(cacheKey(segment), new Response(restored));
 				} catch (error) {
 					// The verified game can start even if the cache has no room.
-					break;
+					storageFull = true;
 				}
-			}
+			});
 			stats.readyBytes = stats.totalBytes;
 			return true;
 		} catch (error) {
@@ -309,23 +328,13 @@
 		}
 		const { manifest, segments, cache, knownKeys, stats } = plan;
 		const contents = new Uint8Array(manifest.size);
-		let next = 0;
-		async function fill() {
-			while (next < segments.length) {
-				const segment = segments[next++];
+		if (!(await restoreUpdate(plan, contents))) {
+			await eachChunk(segments, async (segment) => {
 				const bytes = await getSegment(cache, segment, knownKeys, stats);
 				if (bytes.length !== segment.s) throw new Error('Incomplete game data at ' + segment.o);
 				contents.set(bytes, segment.o);
 				stats.readyBytes += segment.s;
-			}
-		}
-		try {
-			if (!(await restoreUpdate(plan, contents))) {
-				await Promise.all(Array.from({ length: Math.min(PARALLEL, segments.length) }, fill));
-			}
-		} catch (error) {
-			next = segments.length;
-			throw error;
+			});
 		}
 		await engine.preloadFile(contents.buffer, path);
 		stats.assembled = true;
