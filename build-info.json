@@ -1,9 +1,9 @@
 {
-  "build": "2026-12-11-playdates-3",
+  "build": "2026-12-11-wardrobes",
   "title": "Willow Bay \u2022 After-school visits and wardrobes",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "24bb69985a32ce60c1f4923093ffac7b2cf750edfecde0fdebc516cedf780318",
-  "pck_bytes": 372943360,
+  "pck_sha256": "161e0c2f7986538e9caa3c6769cb7136796f95a028b8a6c3d37f54730de37b2a",
+  "pck_bytes": 372943888,
   "features": [
     "Invite any of your six school friends home or visit their furnished Orchard Lane houses",
     "Plant window boxes in the community garden and skip stones together at Lake Willow",
@@ -65,5 +65,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 287014928
+  "pck_transfer_bytes": 287015464
 }
