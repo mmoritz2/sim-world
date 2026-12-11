@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-willow-cafe",
-  "title": "Willow Bay \u2022 A shift at Willow & Bean",
+  "build": "2026-12-11-fitting-room",
+  "title": "Willow Bay \u2022 The fitting room",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "b28d11c3fa091fdad0f1593cd4949c5150bbb32e55ff80c239ccb3dcc4fd7d72",
-  "pck_bytes": 377713976,
+  "pck_sha256": "18333ffeb8e5733b9956ecfe59d00c239868282e385779efe04d0f6f5dff6fa2",
+  "pck_bytes": 377727484,
   "features": [
+    "Try on outfits in a daylit fitting room with portrait and full-length views",
+    "Keep your character in view while browsing clothing and appearance options",
+    "Preview a wave and change face colors on the live character",
     "An updated Willow & Bean storefront and upstairs windows",
     "Customer handoffs and a moving queue at the caf\u00e9",
     "Readable order tickets with a rinse step for wrong drinks",
@@ -99,5 +102,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 291582825
+  "pck_transfer_bytes": 291593022
 }
