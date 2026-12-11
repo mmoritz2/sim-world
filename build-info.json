@@ -1,10 +1,16 @@
 {
-  "build": "2026-12-11-market-street",
-  "title": "Willow Bay \u2022 A morning on Market Street",
+  "build": "2026-12-11-rain-walk",
+  "title": "Willow Bay \u2022 Town field guide",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "c976cd891929806b7981a8e44bd9cac8111b9553efa52d04412bbe1e78545e04",
-  "pck_bytes": 375702604,
+  "pck_sha256": "9592822040b793e8a8a4aca822a169e86c4becefe10a6894688cc5e73d8cd33c",
+  "pck_bytes": 376450844,
   "features": [
+    "Redesigned loading and title screens, pocket phone, adult and childhood HUDs, and a town map with filters and zoom",
+    "Landscaped routes use lighter distant tree geometry and the original geometry up close",
+    "Commuters open umbrellas in the rain and neighbors share shelter on the promenade",
+    "Layered shopfront planting and hanging flowers on Market Street",
+    "Pavement shadows follow planted and lifted shoes during a stride",
+    "A compact walking HUD leaves more of the street visible and brings back low needs",
     "Follow Dev from the Market Street collection stack to the delivery shelf at the Cedars",
     "Watch the stitched caf\u00e9 awning fold back on hinged supports after closing or in heavy rain",
     "Shallow water collects along the roads in wet weather, with raindrop rings and ripples underfoot",
@@ -81,5 +87,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 289577696
+  "pck_transfer_bytes": 290315829
 }

@@ -17,35 +17,71 @@
 
 	const style = document.createElement('style');
 	style.textContent = `
-html, body { background: #efe3cf; }
+html, body { background: #163536; }
 #status { background: transparent !important; z-index: 3; pointer-events: none; }
 #status-splash, #status-progress { display: none !important; }
 #sw-load {
-	position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
-	box-sizing: border-box; padding: 24px 16px; text-align: center; color: #3b3226; cursor: progress; user-select: none;
-	font-family: ui-rounded, 'SF Pro Rounded', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
-	background: linear-gradient(180deg, #f8ecd8 0%, #f4dcc0 52%, #bfd8cd 100%);
-	transition: opacity 0.35s ease;
+	position: fixed; inset: 0; z-index: 2; isolation: isolate; overflow: auto; box-sizing: border-box;
+	display: grid; grid-template-rows: 1fr auto; align-content: end; color: #fff8ec; background: #133033;
+	padding: max(28px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(clamp(28px, 7vw, 116px), env(safe-area-inset-left));
+	font: 500 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	cursor: progress; transition: opacity .3s ease; text-align: left;
+}
+#sw-load::before, #sw-load::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+#sw-load::before {
+	background: url('willow-market.webp') 65% 48% / cover no-repeat;
+}
+#sw-load::after {
+	background: linear-gradient(90deg, #102d2f 0%, rgba(15,43,44,.95) 15%, rgba(15,43,44,.81) 34%, rgba(15,43,44,.13) 67%, rgba(15,43,44,.04)),
+		linear-gradient(0deg, rgba(7,26,26,.63), transparent 43%);
 }
 #sw-load.sw-leaving { opacity: 0; pointer-events: none; }
-.sw-badge { position: relative; width: 132px; height: 132px; margin-bottom: 20px; flex: none; }
-.sw-badge img { position: absolute; inset: 14px; width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 6px 18px rgba(87, 62, 32, 0.22); }
-.sw-spinner {
-	position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%;
-	border: 5px solid rgba(87, 110, 86, 0.18); border-top-color: #4f8a6b; border-right-color: #e0a34e;
-	will-change: transform; animation: sw-turn 1.15s linear infinite;
-}
+.sw-brand { align-self: end; margin: 0 0 clamp(28px, 5.4vh, 62px); }
+.sw-brand img { display: block; width: clamp(210px, 28vw, 390px); max-width: 100%; height: auto; }
+.sw-location { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; width: fit-content;
+	font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #a9e7c9; }
+.sw-location svg { display: block; width: 16px; height: 16px; }
+.sw-status { width: min(390px, 100%); box-sizing: border-box; margin: 0 0 clamp(8px, 9vh, 98px); }
+.sw-heading, .sw-detail-row { display: flex; align-items: center; gap: 12px; }
+#sw-title { margin: 0; font-size: clamp(19px, 2vw, 25px); font-weight: 630; line-height: 1.25; letter-spacing: -.025em; }
+.sw-spinner { width: 14px; height: 14px; flex: none; box-sizing: border-box; border-radius: 50%; border: 2px solid #527572;
+	border-top-color: #a9e7c9; border-right-color: #a9e7c9; animation: sw-turn 1.35s linear infinite; will-change: transform; }
 @keyframes sw-turn { to { transform: rotate(360deg); } }
-#sw-title { margin: 0; font-size: clamp(22px, 4.5vw, 30px); font-weight: 700; letter-spacing: 0.01em; }
-#sw-detail { margin: 8px 0 0; min-height: 1.4em; font-size: clamp(15px, 3.4vw, 17px); color: #5f5444; font-variant-numeric: tabular-nums; }
-.sw-track { width: min(340px, 78vw); height: 8px; margin-top: 16px; border-radius: 4px; overflow: hidden; background: rgba(87, 62, 32, 0.14); flex: none; }
-#sw-fill { width: 100%; height: 100%; border-radius: 4px; background: #4f8a6b; transform-origin: left center; transform: scaleX(0); transition: transform 0.25s ease-out; }
-#sw-note { margin: 16px 0 0; max-width: 30em; min-height: 2.8em; font-size: 14px; line-height: 1.4; color: #6c6050; }
-#sw-note.sw-late { opacity: 0; animation: sw-show 0.8s ease 20s forwards; }
+.sw-track { height: 5px; margin: 16px 0 9px; border-radius: 9px; overflow: hidden; background: rgba(190,225,210,.25); }
+#sw-fill { width: 100%; height: 100%; border-radius: inherit; background: #94d7b7; transform-origin: left; transform: scaleX(0); transition: transform .23s ease-out; }
+.sw-detail-row { align-items: baseline; justify-content: space-between; min-height: 1.5em; }
+#sw-detail, #sw-note, .sw-amount { margin: 0; }
+#sw-detail { color: #e0ebe2; font-size: 15px; font-variant-numeric: tabular-nums; }
+.sw-amount { margin-left: auto; color: #b4eacb; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#sw-note { color: #d2e2d8; font-size: 14px; line-height: 1.5; }
+#sw-note:not(:empty) { margin-top: 10px; }
+#sw-note.sw-late { opacity: 0; animation: sw-show .6s ease 20s forwards; }
 @keyframes sw-show { to { opacity: 1; } }
+#sw-retry { display: none; border: 0; border-radius: 7px; padding: 10px 20px; min-height: 44px; margin: 16px 0 0; cursor: pointer;
+	background: #94d7b7; color: #163536; line-height: 1.4; font-family: inherit; font-weight: 650; font-size: 15px; }
+#sw-retry:focus-visible { outline: 3px solid #fff8ec; outline-offset: 4px; }
 #sw-load.sw-failed { cursor: default; }
-#sw-load.sw-failed .sw-spinner { animation: none; visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .sw-spinner { animation-duration: 3s; } }
+#sw-load.sw-failed .sw-spinner, #sw-load.sw-failed .sw-track, #sw-load.sw-failed .sw-detail-row { display: none; }
+#sw-load.sw-failed #sw-retry { display: inline-block; }
+@media (max-width: 620px) and (orientation: portrait) {
+	#sw-load { padding-left: max(24px, env(safe-area-inset-left)); }
+	#sw-load::before { background-position: 60% 35%; }
+	#sw-load::after { background: linear-gradient(0deg, #102d2f 0%, rgba(15,43,44,.97) 19%, rgba(15,43,44,.84) 39%, rgba(15,43,44,.09) 72%); }
+	.sw-brand { margin-bottom: 30px; }
+	.sw-status { margin-bottom: max(15px, 3vh); }
+}
+@media (max-height: 480px) {
+	#sw-load { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+	.sw-brand { margin-bottom: 20px; }
+	.sw-brand img { width: 185px; }
+	.sw-location { margin-top: 8px; }
+	.sw-status { margin-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#sw-load, #sw-fill { transition: none; }
+	.sw-spinner { animation: none; }
+	#sw-note.sw-late { opacity: 1; animation: none; }
+}
 `;
 	document.head.appendChild(style);
 
@@ -53,6 +89,8 @@ html, body { background: #efe3cf; }
 	let title = null;
 	let detail = null;
 	let fill = null;
+	let amount = null;
+	let track = null;
 	let note = null;
 	let gone = false;
 	let building = false;
@@ -63,12 +101,22 @@ html, body { background: #efe3cf; }
 	let stoppedEarly = false;
 	let titleBefore = '';
 
+	// Keep the live heading quiet while only the transferred byte count changes.
+	function setTitle(text) {
+		if (title.textContent !== text) title.textContent = text;
+	}
+
 	function setBar(fraction) {
-		if (fill) fill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, fraction)) + ')';
+		if (!fill || !Number.isFinite(fraction)) return;
+		const value = Math.max(0, Math.min(1, fraction));
+		const percent = String(Math.floor(value * 100));
+		fill.style.transform = 'scaleX(' + value + ')';
+		if (track.getAttribute('aria-valuenow') !== percent) track.setAttribute('aria-valuenow', percent);
+		amount.textContent = percent + '%';
 	}
 
 	function setNote(text, late) {
-		if (!note) return;
+		if (!note || (note.textContent === text && note.classList.contains('sw-late') === Boolean(late))) return;
 		note.classList.remove('sw-late');
 		note.textContent = text;
 		if (late) note.classList.add('sw-late');
@@ -95,10 +143,10 @@ html, body { background: #efe3cf; }
 	function startBuilding() {
 		if (building || gone || !root) return;
 		building = true;
-		title.textContent = 'Building Willow Bay…';
+		title.textContent = 'Building Willow Bay';
 		detail.textContent = 'Putting the streets, shops and neighbours together.';
 		setBar(0);
-		setNote('Still building. The first visit takes longest, while your graphics card learns how to draw the town.', true);
+		setNote('On a first visit, preparing the graphics can take a little longer.', true);
 	}
 
 	function showDownload() {
@@ -110,21 +158,22 @@ html, body { background: #efe3cf; }
 		// compressed game-data chunks belong in a download progress figure.
 		if (stored && stored.chunked && stored.expectedFetch !== null) {
 			if (stored.fetched < stored.expectedFetch) {
-				title.textContent = 'Downloading game data…';
+				setTitle('Downloading game data');
 				setBar(stored.fetched / stored.expectedFetch);
 				detail.textContent = Math.floor(stored.fetched / 1000000) + ' of ' + Math.ceil(stored.expectedFetch / 1000000) + ' MB';
 				setNote('');
 				return;
 			}
-			title.textContent = 'Opening Sim World…';
-			detail.textContent = stored.assembled ? 'Starting the game engine.' : 'Opening game files.';
+			setTitle('Opening Sim World');
+			detail.textContent = stored.assembled ? 'Starting the game engine.' :
+				(stored.expectedFetch === 0 ? 'Opening game files saved on this device.' : 'Opening game files.');
 			setBar(bar.value / bar.max);
 			setNote('');
 			return;
 		}
 		setBar(bar.value / bar.max);
-		title.textContent = 'Loading Sim World…';
-		detail.textContent = Math.round(100 * bar.value / bar.max) + '%';
+		setTitle('Loading Sim World');
+		detail.textContent = 'Reading game files.';
 	}
 
 	function failed() {
@@ -194,17 +243,26 @@ html, body { background: #efe3cf; }
 	function build() {
 		root = document.createElement('div');
 		root.id = 'sw-load';
-		root.setAttribute('role', 'status');
-		root.setAttribute('aria-live', 'polite');
-		root.innerHTML = '<div class="sw-badge"><img src="index.apple-touch-icon.png" alt=""><div class="sw-spinner"></div></div>'
-			+ '<h1 id="sw-title">Starting Sim World…</h1><p id="sw-detail"></p>'
-			+ '<div class="sw-track"><div id="sw-fill"></div></div><p id="sw-note"></p>';
-		// A click here must not take the keyboard from the canvas behind the screen.
-		root.addEventListener('mousedown', (event) => event.preventDefault());
+		root.setAttribute('role', 'region');
+		root.setAttribute('aria-label', 'Sim World loading screen');
+		root.innerHTML = '<div class="sw-brand"><img src="sim-world-wordmark.png" width="824" height="133" alt="Sim World">'
+			+ '<p class="sw-location"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8.5c0 4-6 9.4-6 9.4s-6-5.4-6-9.4a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8.5" r="1.8"/></svg>Willow Bay</p></div>'
+			+ '<div class="sw-status"><div class="sw-heading"><span class="sw-spinner" aria-hidden="true"></span><h1 id="sw-title" aria-live="polite">Starting Sim World</h1></div>'
+			+ '<div class="sw-track" role="progressbar" aria-labelledby="sw-title" aria-describedby="sw-detail" aria-valuemin="0" aria-valuemax="100"><div id="sw-fill"></div></div>'
+			+ '<div class="sw-detail-row"><p id="sw-detail">Checking game files.</p><span class="sw-amount" aria-hidden="true"></span></div>'
+			+ '<p id="sw-note" aria-live="polite"></p><button id="sw-retry" type="button">Try again</button></div>';
+		const retry = root.querySelector('#sw-retry');
+		retry.addEventListener('click', () => location.reload());
+		// Only the retry button needs keyboard focus before the game canvas takes over.
+		root.addEventListener('mousedown', (event) => {
+			if (event.target !== retry) event.preventDefault();
+		});
 		document.body.appendChild(root);
 		title = document.getElementById('sw-title');
 		detail = document.getElementById('sw-detail');
 		fill = document.getElementById('sw-fill');
+		track = root.querySelector('.sw-track');
+		amount = root.querySelector('.sw-amount');
 		note = document.getElementById('sw-note');
 		timer = setInterval(tick, 250);
 		if (stoppedEarly) stop();
