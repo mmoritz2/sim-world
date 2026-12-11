@@ -20,7 +20,8 @@
 	const OLD_PART_SIZE = 45 * 1024 * 1024;
 	const RELOADED = 'sim-world-pck-reloaded';
 	// Where the game data is coming from, so the loading screen can tell a first visit from an update.
-	window.simWorldStored = { checked: false, chunked: false, kept: 0, fetched: 0 };
+	const loadStats = () => ({ checked: false, chunked: false, kept: 0, fetched: 0, expectedFetch: null, assembled: false });
+	window.simWorldStored = loadStats();
 
 	// [{o: offset, s: size, url, data}] in order, or null for an unknown manifest.
 	function segmentsOf(manifest) {
@@ -105,19 +106,22 @@
 		return decoded;
 	}
 
-	async function getSegment(cache, segment) {
+	async function getSegment(cache, segment, knownKeys, stats) {
 		if (segment.data !== undefined) return Uint8Array.from(atob(segment.data), (c) => c.charCodeAt(0));
-		const cached = await fromCache(cache, segment);
+		const expectedHit = knownKeys && knownKeys.has(cacheKey(segment));
+		const cached = expectedHit || !knownKeys ? await fromCache(cache, segment) : null;
 		if (cached) {
-			window.simWorldStored.kept += cached.length;
+			stats.kept += cached.length;
 			return cached;
 		}
+		// Storage can be evicted while the game loads, or a stored chunk can be damaged.
+		if (expectedHit) stats.expectedFetch += segment.wire || segment.s;
 		let problem = null;
 		for (let attempt = 0; attempt <= RETRIES; attempt += 1) {
 			if (attempt) await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY * attempt));
 			try {
 				const bytes = await download(segment, attempt);
-				window.simWorldStored.fetched += segment.wire || bytes.length;
+				stats.fetched += segment.wire || bytes.length;
 				if (cache) {
 					try {
 						cache.put(cacheKey(segment), new Response(bytes)).catch(() => {});
@@ -179,6 +183,8 @@
 	window.fetch = async function (input, init) {
 		const url = typeof input === 'string' ? input : (input && input.url) || String(input);
 		if (!/(^|\/)index\.pck(\?|$)/.test(url)) return realFetch(input, init);
+		const stats = loadStats();
+		window.simWorldStored = stats;
 		let manifest = null;
 		try {
 			const response = await realFetch('index.pck.json', { cache: 'no-cache' });
@@ -191,14 +197,26 @@
 			return new Promise(() => {});
 		}
 		const segments = segmentsOf(manifest);
-		window.simWorldStored.checked = true;
+		stats.checked = true;
 		if (!segments) return realFetch(input, init);
-		window.simWorldStored.chunked = true;
+		stats.chunked = true;
 		const cache = await openCache();
+		let knownKeys = null;
+		try {
+			const requests = cache ? await cache.keys() : [];
+			knownKeys = new Set(requests.map((request) => request.url.slice(request.url.lastIndexOf('/') + 1)));
+		} catch (error) {
+			// The browser can still try individual cache reads.
+		}
+		if (knownKeys) {
+			stats.expectedFetch = segments.reduce((total, segment) => {
+				return total + (segment.url && !knownKeys.has(cacheKey(segment)) ? segment.wire || segment.s : 0);
+			}, 0);
+		}
 		const pending = [];
 		const request = (index) => {
 			if (index < segments.length && !pending[index]) {
-				pending[index] = getSegment(cache, segments[index]);
+				pending[index] = getSegment(cache, segments[index], knownKeys, stats);
 				// Failures are reported when the stream reaches that chunk.
 				pending[index].catch(() => {});
 			}
@@ -213,6 +231,7 @@
 						if (position < manifest.size) controller.enqueue(new Uint8Array(manifest.size - position));
 						position = manifest.size;
 						controller.close();
+						stats.assembled = true;
 						loaded();
 						tidy(cache, segments);
 						return;

@@ -12,7 +12,6 @@
 	const QUIET_LIMIT = 20;
 	const FAILED_TITLE = "Sim World couldn\u2019t start";
 	const FAILED_NOTE = 'Something went wrong while it was loading. Please reload the page to try again.';
-	const MEGABYTE = 1024 * 1024;
 	const UNUSED_VERTEX = '#version 300 es\nvoid main() { gl_Position = vec4(0.0); }\n';
 	const UNUSED_FRAGMENT = '#version 300 es\nprecision lowp float;\nout vec4 color;\nvoid main() { color = vec4(0.0); }\n';
 
@@ -105,13 +104,27 @@ html, body { background: #efe3cf; }
 	function showDownload() {
 		const bar = document.getElementById('status-progress');
 		if (building || !bar || !(bar.max > 1)) return;
-		setBar(bar.value / bar.max);
-		// Bytes coming out of the browser's own storage are no download to speak of.
 		const stored = window.simWorldStored;
-		if (stored && (!stored.checked || (stored.chunked && !stored.fetched))) return;
-		title.textContent = 'Getting Sim World\u2026';
-		detail.textContent = Math.round(bar.value / MEGABYTE) + ' of ' + Math.round(bar.max / MEGABYTE) + ' MB';
-		setNote(stored && stored.kept ? 'Fetching what has changed since your last visit.' : 'This big download only happens once. After that, Sim World starts much faster.');
+		if (stored && !stored.checked) return;
+		// The engine counts the expanded pack plus WebAssembly. Only the missing,
+		// compressed game-data chunks belong in a download progress figure.
+		if (stored && stored.chunked && stored.expectedFetch !== null) {
+			if (stored.fetched < stored.expectedFetch) {
+				title.textContent = 'Downloading game data…';
+				setBar(stored.fetched / stored.expectedFetch);
+				detail.textContent = Math.floor(stored.fetched / 1000000) + ' of ' + Math.ceil(stored.expectedFetch / 1000000) + ' MB';
+				setNote('');
+				return;
+			}
+			title.textContent = 'Opening Sim World…';
+			detail.textContent = stored.assembled ? 'Starting the game engine.' : 'Opening game files.';
+			setBar(bar.value / bar.max);
+			setNote('');
+			return;
+		}
+		setBar(bar.value / bar.max);
+		title.textContent = 'Loading Sim World…';
+		detail.textContent = Math.round(100 * bar.value / bar.max) + '%';
 	}
 
 	function failed() {

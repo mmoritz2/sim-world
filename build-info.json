@@ -1,10 +1,14 @@
 {
-  "build": "2026-12-11-tidal-coast",
-  "title": "Willow Bay \u2022 The tidal coast and working harbors",
+  "build": "2026-12-11-market-street",
+  "title": "Willow Bay \u2022 A morning on Market Street",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "f5cfcbdb477d2a6a210ca11fef58c49838b394e34c89519220967d42339cf7b2",
-  "pck_bytes": 399860624,
+  "pck_sha256": "c976cd891929806b7981a8e44bd9cac8111b9553efa52d04412bbe1e78545e04",
+  "pck_bytes": 375702604,
   "features": [
+    "Follow Dev from the Market Street collection stack to the delivery shelf at the Cedars",
+    "Watch the stitched caf\u00e9 awning fold back on hinged supports after closing or in heavy rain",
+    "Shallow water collects along the roads in wet weather, with raindrop rings and ripples underfoot",
+    "Smaller initial game-data download and prebuilt bed and sofa textiles",
     "Use ferry binoculars to follow terns as they wheel and dive along tidal coves, reedbeds, dunes and rocky headlands",
     "Shoreline surf, ferry-engine audio, and gangways from the quay onto the passenger deck",
     "Two working waterfronts with fishing and pilot boats, and a heritage sailing vessel offshore",
@@ -77,5 +81,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 313919830
+  "pck_transfer_bytes": 289577696
 }
