@@ -1,10 +1,14 @@
 {
-  "build": "2026-12-11-street-traffic",
-  "title": "Willow Bay \u2022 Street life and wayfinding",
+  "build": "2026-12-11-willow-cafe",
+  "title": "Willow Bay \u2022 A shift at Willow & Bean",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "87b267dd0cb6442ec4eaeff41df59b002469dc88bcd79a3679c771fe68fc089d",
-  "pck_bytes": 377444084,
+  "pck_sha256": "b28d11c3fa091fdad0f1593cd4949c5150bbb32e55ff80c239ccb3dcc4fd7d72",
+  "pck_bytes": 377713976,
   "features": [
+    "An updated Willow & Bean storefront and upstairs windows",
+    "Customer handoffs and a moving queue at the caf\u00e9",
+    "Readable order tickets with a rinse step for wrong drinks",
+    "Espresso and steamed milk pour separately and mix in the cup",
     "Camera-relative destination compass, distance and contextual street interactions",
     "Market Square pedestrian crossing with amber beacons and responding traffic",
     "A new driving instrument panel for owned cars",
@@ -95,5 +99,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 291313768
+  "pck_transfer_bytes": 291582825
 }
