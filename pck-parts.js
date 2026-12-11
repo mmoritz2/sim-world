@@ -260,6 +260,7 @@
 				place(addition, extra.spans);
 				stats.fetched += packed.byteLength;
 			}
+			let verified = true;
 			for (const segment of segments) {
 				if (segment.data !== undefined) {
 					const inline = await getSegment(null, segment, null, stats);
@@ -267,8 +268,13 @@
 					continue;
 				}
 				const restored = contents.subarray(segment.o, segment.o + segment.s);
-				if (!(await matchesName(restored, { hash: segment.raw || segment.hash }))) throw new Error('Game update did not match');
+				if (!(await matchesName(restored, { hash: segment.raw || segment.hash }))) {
+					verified = false;
+					const key = cacheKey(segment);
+					if (knownKeys.has(key)) await cache.delete(key);
+				}
 			}
+			if (!verified) throw new Error('Game update did not match');
 			for (const segment of segments) {
 				if (!segment.url || knownKeys.has(cacheKey(segment))) continue;
 				const restored = contents.subarray(segment.o, segment.o + segment.s);
