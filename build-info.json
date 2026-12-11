@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-town-startup",
-  "title": "Willow Bay \u2022 A faster arrival",
+  "build": "2026-12-11-schoolyard",
+  "title": "Willow Bay \u2022 School days",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "b2a8766975b6322eadb335964c065190251c1da08baab589d7b966968b42c9ac",
-  "pck_bytes": 367624412,
+  "pck_sha256": "ef7b282a91f85ed52757b9cc837c649aa7f6d389ea778719acf41cffb03f5a7a",
+  "pck_bytes": 368239796,
   "features": [
+    "Play long rope with Kit and Jo and tell your family your skipping score",
+    "Attend a lesson among classmates taking notes and raising their hands",
+    "Explore a coastal classroom with a planting station and an illustrated teaching slate",
     "Open the town with fewer game-data downloads and a prebuilt meadow surface",
     "Keep the previous Willow Air release\u2019s cached artwork when updating this town",
     "Fly in a reworked twelve-seat commuter cabin with views through either window",
@@ -107,7 +110,7 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 286689253,
-  "upgrade_transfer_bytes": 537278,
-  "upgrade_from": "2026-12-11-willow-air"
+  "pck_transfer_bytes": 287293757,
+  "upgrade_transfer_bytes": 857667,
+  "upgrade_from": "2026-12-11-town-startup"
 }
