@@ -1,10 +1,14 @@
 {
-  "build": "2026-12-11-village-streets",
-  "title": "Willow Bay \u2022 Valley shops, harbor lanes and country drives",
+  "build": "2026-12-11-tidal-coast",
+  "title": "Willow Bay \u2022 The tidal coast and working harbors",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "cc6e8ef1348cff5ee05d08dad65306485fcf44cac66b83b0add36713277dc0e2",
-  "pck_bytes": 382118348,
+  "pck_sha256": "f5cfcbdb477d2a6a210ca11fef58c49838b394e34c89519220967d42339cf7b2",
+  "pck_bytes": 399860624,
   "features": [
+    "Use ferry binoculars to follow terns as they wheel and dive along tidal coves, reedbeds, dunes and rocky headlands",
+    "Shoreline surf, ferry-engine audio, and gangways from the quay onto the passenger deck",
+    "Two working waterfronts with fishing and pilot boats, and a heritage sailing vessel offshore",
+    "Rebuilt regional passenger ferries with a skipper, deck-side conversations, a shore-facing view and a moving wake",
     "Recessed shop windows with stocked cabinets, local signwriting and new rooflines in Alderfield and Pinecrest",
     "Regional homes, planted gardens and paved connections through the residential lanes",
     "Farmsteads and coastal stops along the roads, with shelterbelts and coastal groves beyond",
@@ -73,5 +77,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 296173899
+  "pck_transfer_bytes": 313919830
 }
