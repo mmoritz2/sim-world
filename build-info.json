@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-fitting-room",
-  "title": "Willow Bay \u2022 The fitting room",
+  "build": "2026-12-11-willow-air",
+  "title": "Willow Bay \u2022 Aboard Willow Air",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "18333ffeb8e5733b9956ecfe59d00c239868282e385779efe04d0f6f5dff6fa2",
-  "pck_bytes": 377727484,
+  "pck_sha256": "79d5b55aa3aa6451bd2631fc5132f76498224bbdf7a9b6fd73927b2f94fc3538",
+  "pck_bytes": 378172440,
   "features": [
+    "Fly in a reworked twelve-seat commuter cabin with views through either window",
+    "Watch your aircraft on the seatback map as it follows the regional route",
+    "Pin an activity or a passenger\u2019s recommendation before landing and follow it into town",
     "Try on outfits in a daylit fitting room with portrait and full-length views",
     "Keep your character in view while browsing clothing and appearance options",
     "Preview a wave and change face colors on the live character",
@@ -102,5 +105,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 291593022
+  "pck_transfer_bytes": 292032343
 }
