@@ -1,10 +1,15 @@
 {
-  "build": "2026-12-11-school-gates",
-  "title": "Willow Bay \u2022 After the bell",
+  "build": "2026-12-11-street-traffic",
+  "title": "Willow Bay \u2022 Street life and wayfinding",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "6e92ae69868aba8ba4e6fe10924735b919023bbf704fb0da2a52c837ae398bae",
-  "pck_bytes": 377146956,
+  "pck_sha256": "87b267dd0cb6442ec4eaeff41df59b002469dc88bcd79a3679c771fe68fc089d",
+  "pck_bytes": 377444084,
   "features": [
+    "Camera-relative destination compass, distance and contextual street interactions",
+    "Market Square pedestrian crossing with amber beacons and responding traffic",
+    "A new driving instrument panel for owned cars",
+    "Passing traffic has spatial sound, tyre spray and fading tracks on wet roads",
+    "Improved close-up wheels, lamps and occupied traffic cars",
     "Purpose-built academy and daycare with furnished classrooms and permanent playgrounds",
     "Family activities, daily conversations and on-foot school pickup",
     "Childhood footsteps follow the active character animation",
@@ -90,5 +95,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 291005720
+  "pck_transfer_bytes": 291313768
 }
