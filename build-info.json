@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-schoolyard",
-  "title": "Willow Bay \u2022 School days",
+  "build": "2026-12-11-market-day",
+  "title": "Willow Bay \u2022 Market day",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "ef7b282a91f85ed52757b9cc837c649aa7f6d389ea778719acf41cffb03f5a7a",
-  "pck_bytes": 368239796,
+  "pck_sha256": "641443280b20530b202fc846aece8d2eda328fe8bc27807df6a45e07271899f8",
+  "pck_bytes": 369077120,
   "features": [
+    "Plan supper from the pantry and shop the Bay Market aisles",
+    "Watch groceries cross Nora\u2019s scanner, check the running total and take home a packed bag",
+    "Meet Grace shopping for produce in Willow Bay",
     "Play long rope with Kit and Jo and tell your family your skipping score",
     "Attend a lesson among classmates taking notes and raising their hands",
     "Explore a coastal classroom with a planting station and an illustrated teaching slate",
@@ -110,7 +113,7 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 287293757,
-  "upgrade_transfer_bytes": 857667,
-  "upgrade_from": "2026-12-11-town-startup"
+  "pck_transfer_bytes": 288130327,
+  "upgrade_transfer_bytes": 1044863,
+  "upgrade_from": "2026-12-11-schoolyard"
 }
