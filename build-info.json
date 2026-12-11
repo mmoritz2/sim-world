@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-wardrobes",
-  "title": "Willow Bay \u2022 After-school visits and wardrobes",
+  "build": "2026-12-11-regional-landscapes",
+  "title": "Willow Bay \u2022 Town squares and regional landscapes",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "161e0c2f7986538e9caa3c6769cb7136796f95a028b8a6c3d37f54730de37b2a",
-  "pck_bytes": 372943888,
+  "pck_sha256": "62ffd289803f1ae1a4d8f17029c9dc0df6989fd10e9ed98ddf5648cd80c294f7",
+  "pck_bytes": 380629752,
   "features": [
+    "Explore Alderfield\u2019s covered well, Pinecrest\u2019s trail shelter, Seabrook\u2019s clinker boat and Northhaven\u2019s working quay clock",
+    "Travel through fir woods, harvested fields and shingle beaches with new hills rising beyond the roads",
+    "Look for coastal bay windows, woodland roof timbers, planted town squares and illustrated local outing boards",
     "Invite any of your six school friends home or visit their furnished Orchard Lane houses",
     "Plant window boxes in the community garden and skip stones together at Lake Willow",
     "Mix clothes for your playable character and each child in your household",
@@ -65,5 +68,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 287015464
+  "pck_transfer_bytes": 294694160
 }
