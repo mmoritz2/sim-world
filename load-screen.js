@@ -151,12 +151,19 @@ html, body { background: #163536; }
 
 	function showDownload() {
 		const bar = document.getElementById('status-progress');
-		if (building || !bar || !(bar.max > 1)) return;
+		if (building || !bar) return;
 		const stored = window.simWorldStored;
 		if (stored && !stored.checked) return;
 		// The engine counts the expanded pack plus WebAssembly. Only the missing,
 		// compressed game-data chunks belong in a download progress figure.
 		if (stored && stored.chunked && stored.expectedFetch !== null) {
+			if (stored.updating) {
+				setTitle('Updating Sim World');
+				detail.textContent = 'Reusing game files saved on this device.';
+				setBar(Math.min(stored.kept / stored.totalBytes, 1));
+				setNote('');
+				return;
+			}
 			if (stored.fetched < stored.expectedFetch) {
 				setTitle('Downloading game data');
 				setBar(stored.fetched / stored.expectedFetch);
@@ -167,10 +174,11 @@ html, body { background: #163536; }
 			setTitle('Opening Sim World');
 			detail.textContent = stored.assembled ? 'Starting the game engine.' :
 				(stored.expectedFetch === 0 ? 'Opening game files saved on this device.' : 'Opening game files.');
-			setBar(bar.value / bar.max);
+			setBar(stored.assembled ? 1 : stored.readyBytes / stored.totalBytes);
 			setNote('');
 			return;
 		}
+		if (!(bar.max > 1)) return;
 		setBar(bar.value / bar.max);
 		setTitle('Loading Sim World');
 		detail.textContent = 'Reading game files.';

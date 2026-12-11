@@ -20,7 +20,7 @@
 	const OLD_PART_SIZE = 45 * 1024 * 1024;
 	const RELOADED = 'sim-world-pck-reloaded';
 	// Where the game data is coming from, so the loading screen can tell a first visit from an update.
-	const loadStats = () => ({ checked: false, chunked: false, kept: 0, fetched: 0, expectedFetch: null, assembled: false });
+	const loadStats = () => ({ checked: false, chunked: false, kept: 0, fetched: 0, expectedFetch: null, readyBytes: 0, totalBytes: 0, assembled: false });
 	window.simWorldStored = loadStats();
 
 	// [{o: offset, s: size, url, data}] in order, or null for an unknown manifest.
@@ -180,25 +180,23 @@
 		}
 	}
 
-	window.fetch = async function (input, init) {
-		const url = typeof input === 'string' ? input : (input && input.url) || String(input);
-		if (!/(^|\/)index\.pck(\?|$)/.test(url)) return realFetch(input, init);
+	async function readPackPlan() {
 		const stats = loadStats();
 		window.simWorldStored = stats;
-		let manifest = null;
-		try {
-			const response = await realFetch('index.pck.json', { cache: 'no-cache' });
-			if (response.ok) manifest = await response.json();
-			else if (response.status !== 404) throw new Error('Game data list: HTTP ' + response.status);
-		} catch (error) {
-			// Only a missing list means a plain export: a chunked site has no index.pck to fall
-			// back on. The engine keeps waiting here, so the player's message stays up.
-			giveUp(error);
-			return new Promise(() => {});
-		}
-		const segments = segmentsOf(manifest);
+		const response = await realFetch('index.pck.json', { cache: 'no-cache' });
+		if (!response.ok && response.status !== 404) throw new Error('Game data list: HTTP ' + response.status);
+		const manifest = response.ok ? await response.json() : null;
 		stats.checked = true;
-		if (!segments) return realFetch(input, init);
+		if (response.status === 404) return null;
+		const segments = segmentsOf(manifest);
+		if (!segments || !Number.isSafeInteger(manifest.size)) throw new Error('Invalid game data list');
+		let end = 0;
+		for (const segment of segments) {
+			if (!Number.isSafeInteger(segment.o) || !Number.isSafeInteger(segment.s) || segment.s < 0 ||
+					segment.o < end || segment.o + segment.s > manifest.size) throw new Error('Invalid game data offsets');
+			end = segment.o + segment.s;
+		}
+		stats.totalBytes = segments.reduce((sum, segment) => sum + segment.s, 0);
 		stats.chunked = true;
 		const cache = await openCache();
 		let knownKeys = null;
@@ -213,6 +211,147 @@
 				return total + (segment.url && !knownKeys.has(cacheKey(segment)) ? segment.wire || segment.s : 0);
 			}, 0);
 		}
+		return { manifest, segments, cache, knownKeys, stats };
+	}
+
+	// Exports can reorder intact models into different chunks. A player who cached
+	// the preceding release can reconstruct those chunks from the art they already have.
+	async function restoreUpdate(plan, contents) {
+		const { manifest, segments, cache, knownKeys, stats } = plan;
+		const update = manifest.upgrade;
+		if (!update || !cache || !knownKeys || typeof crypto === 'undefined' || !crypto.subtle || !update.from?.length ||
+				!update.from.every((hash) => knownKeys.has('index.pck.' + hash)) ||
+				!stats.expectedFetch || stats.expectedFetch <= update.bytes) return false;
+		const normalTransfer = stats.expectedFetch;
+		function place(source, spans) {
+			for (const [offset, target, length] of spans) {
+				if (!Number.isSafeInteger(offset) || !Number.isSafeInteger(target) || !Number.isSafeInteger(length) ||
+						offset < 0 || target < 0 || length < 1 || offset + length > source.length ||
+						target + length > contents.length) throw new Error('Invalid update range');
+				contents.set(source.subarray(offset, offset + length), target);
+			}
+		}
+		try {
+			const response = await realFetch(update.file);
+			if (!response.ok) return false;
+			const bytes = await response.arrayBuffer();
+			if (!(await matchesName(bytes, { hash: update.sha256 }))) return false;
+			const recipe = JSON.parse(new TextDecoder().decode(bytes));
+			if (recipe.format !== 1 || recipe.version !== manifest.version || recipe.size !== contents.length ||
+					!recipe.sources.every(([key]) => knownKeys.has('index.pck.' + key))) return false;
+			stats.updating = true;
+			stats.expectedFetch = update.bytes;
+			stats.fetched += bytes.byteLength;
+			for (const [key, size, spans] of recipe.sources) {
+				const cached = await fromCache(cache, { url: 'index.pck.' + key, s: size });
+				if (!cached) throw new Error('Previous game data was evicted');
+				place(cached, spans);
+				stats.kept += cached.length;
+			}
+			const extra = recipe.supplement;
+			if (extra && extra.size) {
+				const encoded = await realFetch(extra.file);
+				if (!encoded.ok) throw new Error('Missing game update');
+				const packed = await encoded.arrayBuffer();
+				if (packed.byteLength !== extra.gz || !(await matchesName(packed, { hash: extra.sha256 }))) throw new Error('Damaged game update');
+				const stream = new Response(packed).body.pipeThrough(new DecompressionStream('gzip'));
+				const addition = new Uint8Array(await new Response(stream).arrayBuffer());
+				if (addition.length !== extra.size) throw new Error('Incomplete game update');
+				place(addition, extra.spans);
+				stats.fetched += packed.byteLength;
+			}
+			for (const segment of segments) {
+				if (segment.data !== undefined) {
+					const inline = await getSegment(null, segment, null, stats);
+					contents.set(inline, segment.o);
+					continue;
+				}
+				const restored = contents.subarray(segment.o, segment.o + segment.s);
+				if (!(await matchesName(restored, { hash: segment.raw || segment.hash }))) throw new Error('Game update did not match');
+			}
+			for (const segment of segments) {
+				if (!segment.url || knownKeys.has(cacheKey(segment))) continue;
+				const restored = contents.subarray(segment.o, segment.o + segment.s);
+				try {
+					await cache.put(cacheKey(segment), new Response(restored));
+				} catch (error) {
+					// The verified game can start even if the cache has no room.
+					break;
+				}
+			}
+			stats.readyBytes = stats.totalBytes;
+			return true;
+		} catch (error) {
+			// Incomplete or evicted old data is normal. Restart from the full manifest.
+			contents.fill(0);
+			stats.kept = 0;
+			stats.expectedFetch = normalTransfer + stats.fetched;
+			return false;
+		} finally {
+			stats.updating = false;
+		}
+	}
+
+	// Godot accepts an ArrayBuffer directly. Fill its final offsets as chunks arrive
+	// so a slow download never holds up a free worker or forces a second full-size buffer.
+	async function preparePack(engine, path) {
+		const plan = await readPackPlan();
+		if (!plan) {
+			const response = await realFetch(path);
+			if (!response.ok) throw new Error('Game data: HTTP ' + response.status);
+			return engine.preloadFile(await response.arrayBuffer(), path);
+		}
+		const { manifest, segments, cache, knownKeys, stats } = plan;
+		const contents = new Uint8Array(manifest.size);
+		let next = 0;
+		async function fill() {
+			while (next < segments.length) {
+				const segment = segments[next++];
+				const bytes = await getSegment(cache, segment, knownKeys, stats);
+				if (bytes.length !== segment.s) throw new Error('Incomplete game data at ' + segment.o);
+				contents.set(bytes, segment.o);
+				stats.readyBytes += segment.s;
+			}
+		}
+		try {
+			if (!(await restoreUpdate(plan, contents))) {
+				await Promise.all(Array.from({ length: Math.min(PARALLEL, segments.length) }, fill));
+			}
+		} catch (error) {
+			next = segments.length;
+			throw error;
+		}
+		await engine.preloadFile(contents.buffer, path);
+		stats.assembled = true;
+		loaded();
+		tidy(cache, segments);
+	}
+
+	window.simWorldPack = {
+		async start(engine, config) {
+			const path = config.mainPack || config.executable + '.pck';
+			const prepare = preparePack(engine, path).catch((error) => {
+				giveUp(error);
+				throw error;
+			});
+			await Promise.all([engine.init(config.executable), prepare]);
+			return engine.start({ args: ['--main-pack', path].concat(config.args || []) });
+		},
+	};
+
+	// An older cached export shell can still request the pack as a fetch stream.
+	window.fetch = async function (input, init) {
+		const url = typeof input === 'string' ? input : (input && input.url) || String(input);
+		if (!/(^|\/)index\.pck(\?|$)/.test(url)) return realFetch(input, init);
+		let plan;
+		try {
+			plan = await readPackPlan();
+		} catch (error) {
+			giveUp(error);
+			return new Promise(() => {});
+		}
+		if (!plan) return realFetch(input, init);
+		const { manifest, segments, cache, knownKeys, stats } = plan;
 		const pending = [];
 		const request = (index) => {
 			if (index < segments.length && !pending[index]) {
@@ -242,6 +381,7 @@
 					if (segment.o > position) controller.enqueue(new Uint8Array(segment.o - position));
 					controller.enqueue(bytes);
 					position = segment.o + segment.s;
+					stats.readyBytes += bytes.length;
 					pending[next] = null;
 					next += 1;
 					request(next + PARALLEL - 1);

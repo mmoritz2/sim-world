@@ -1,10 +1,12 @@
 {
-  "build": "2026-12-11-willow-air",
-  "title": "Willow Bay \u2022 Aboard Willow Air",
+  "build": "2026-12-11-town-startup",
+  "title": "Willow Bay \u2022 A faster arrival",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "79d5b55aa3aa6451bd2631fc5132f76498224bbdf7a9b6fd73927b2f94fc3538",
-  "pck_bytes": 378172440,
+  "pck_sha256": "b2a8766975b6322eadb335964c065190251c1da08baab589d7b966968b42c9ac",
+  "pck_bytes": 367624412,
   "features": [
+    "Open the town with fewer game-data downloads and a prebuilt meadow surface",
+    "Keep the previous Willow Air release\u2019s cached artwork when updating this town",
     "Fly in a reworked twelve-seat commuter cabin with views through either window",
     "Watch your aircraft on the seatback map as it follows the regional route",
     "Pin an activity or a passenger\u2019s recommendation before landing and follow it into town",
@@ -105,5 +107,7 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 292032343
+  "pck_transfer_bytes": 286689253,
+  "upgrade_transfer_bytes": 537278,
+  "upgrade_from": "2026-12-11-willow-air"
 }
