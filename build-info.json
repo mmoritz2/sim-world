@@ -2,8 +2,8 @@
   "build": "2026-12-11-rain-walk",
   "title": "Willow Bay \u2022 Town field guide",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "9592822040b793e8a8a4aca822a169e86c4becefe10a6894688cc5e73d8cd33c",
-  "pck_bytes": 376450844,
+  "pck_sha256": "044ca38b162006f60ce2a4606adad1cac7b4ad666e104a0e8dd54518ebfb0b3e",
+  "pck_bytes": 376451068,
   "features": [
     "Redesigned loading and title screens, pocket phone, adult and childhood HUDs, and a town map with filters and zoom",
     "Landscaped routes use lighter distant tree geometry and the original geometry up close",
@@ -87,5 +87,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 290315829
+  "pck_transfer_bytes": 290316050
 }
