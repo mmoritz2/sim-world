@@ -1,10 +1,12 @@
 {
-  "build": "2026-12-11-regional-landscapes",
+  "build": "2026-12-11-town-streets",
   "title": "Willow Bay \u2022 Town squares and regional landscapes",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "62ffd289803f1ae1a4d8f17029c9dc0df6989fd10e9ed98ddf5648cd80c294f7",
-  "pck_bytes": 380629752,
+  "pck_sha256": "a2f1cc50de21d4c73168406882ed8d43fa87cb3d01ea51ada1cd177b8b95f60c",
+  "pck_bytes": 380631672,
   "features": [
+    "Bay Bites opens onto a paved forecourt in each regional town, with clear traffic lanes and windows into the booths",
+    "Heather and exposed stone trace slopes in the uplands beyond the driving routes",
     "Explore Alderfield\u2019s covered well, Pinecrest\u2019s trail shelter, Seabrook\u2019s clinker boat and Northhaven\u2019s working quay clock",
     "Travel through fir woods, harvested fields and shingle beaches with new hills rising beyond the roads",
     "Look for coastal bay windows, woodland roof timbers, planted town squares and illustrated local outing boards",
@@ -68,5 +70,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 294694160
+  "pck_transfer_bytes": 294696082
 }
