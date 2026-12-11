@@ -15,6 +15,9 @@
 	const RETRIES = 2;
 	const RETRY_DELAY = 1000;
 	const CACHE = 'sim-world-pck-chunks';
+	const ENGINE_CACHE = 'sim-world-engine';
+	let engineRequest = null;
+	const finishedPacks = new WeakMap();
 	// Earlier builds cached whole 45 MB parts per version under 'sim-world-pck-<version>'.
 	const OLD_CACHE_PREFIX = 'sim-world-pck-';
 	const OLD_PART_SIZE = 45 * 1024 * 1024;
@@ -319,8 +322,8 @@
 
 	// Godot accepts an ArrayBuffer directly. Fill its final offsets as chunks arrive
 	// so a slow download never holds up a free worker or forces a second full-size buffer.
-	async function preparePack(engine, path) {
-		const plan = await readPackPlan();
+	async function preparePack(engine, path, pendingPlan) {
+		const plan = await pendingPlan;
 		if (!plan) {
 			const response = await realFetch(path);
 			if (!response.ok) throw new Error('Game data: HTTP ' + response.status);
@@ -336,6 +339,7 @@
 				stats.readyBytes += segment.s;
 			});
 		}
+		finishedPacks.set(contents.buffer, path);
 		await engine.preloadFile(contents.buffer, path);
 		stats.assembled = true;
 		loaded();
@@ -343,9 +347,21 @@
 	}
 
 	window.simWorldPack = {
+		// Only a fully reconstructed, verified pack can transfer its immutable bytes
+		// to MEMFS. Unrelated preloaded files retain Godot's normal copy semantics.
+		takeOwnership(path, buffer) {
+			if (finishedPacks.get(buffer) !== path || !finishedPacks.has(buffer)) return false;
+			finishedPacks.delete(buffer);
+			window.simWorldStored.mountedWithoutCopy = true;
+			return true;
+		},
 		async start(engine, config) {
 			const path = config.mainPack || config.executable + '.pck';
-			const prepare = preparePack(engine, path).catch((error) => {
+			const plan = readPackPlan();
+			const wasm = config.executable + '.wasm';
+			const url = typeof document !== 'undefined' && document.baseURI ? new URL(wasm, document.baseURI).href : wasm;
+			engineRequest = { path: wasm, url, plan };
+			const prepare = preparePack(engine, path, plan).catch((error) => {
 				giveUp(error);
 				throw error;
 			});
@@ -354,9 +370,55 @@
 		},
 	};
 
+	// Godot streams the first install straight into the compiler. Validate a copy in
+	// the background before persisting it. One slot per site path bounds storage, and
+	// the digest distinguishes engine changes even when two releases race to fill it.
+	async function fetchEngine(input, init, request) {
+		const runtime = (await request.plan)?.manifest.engine;
+		if (!runtime || !/^[0-9a-f]{64}$/.test(runtime.sha256) || !Number.isSafeInteger(runtime.size) ||
+				runtime.size <= 0) return realFetch(input, init);
+		let cache;
+		try {
+			if (typeof caches !== 'undefined' && globalThis.crypto?.subtle) cache = await caches.open(ENGINE_CACHE);
+			const saved = await cache?.match(request.path);
+			if (saved?.headers.get('X-Sim-World-SHA256') === runtime.sha256 &&
+					Number(saved.headers.get('Content-Length')) === runtime.size) return saved;
+		} catch (error) {
+			cache = null;
+		}
+		const digestBytes = runtime.sha256.match(/../g).map(hex => parseInt(hex, 16));
+		const integrity = 'sha256-' + btoa(String.fromCharCode(...digestBytes));
+		let response;
+		try {
+			response = await realFetch(input, { ...init, integrity });
+		} catch (error) {
+			if (error.name === 'AbortError') throw error;
+		}
+		// Pages may briefly serve a previous engine at the stable URL during a
+		// rollout. The browser rejects the mismatched bytes before instantiation.
+		if (!response?.ok) response = await realFetch(request.path + '?runtime=' + runtime.sha256, { ...init, cache: 'reload', integrity });
+		if (response.ok && cache) {
+			const copy = response.clone();
+			(async () => {
+				const bytes = await copy.arrayBuffer();
+				if (bytes.byteLength !== runtime.size || !(await matchesName(bytes, { hash: runtime.sha256 }))) return;
+				await cache.put(request.path, new Response(bytes, { headers: {
+					'Content-Type': 'application/wasm', 'Content-Length': String(bytes.byteLength),
+					'X-Sim-World-SHA256': runtime.sha256,
+				} }));
+			})().catch(() => {});
+		}
+		return response;
+	}
+
 	// An older cached export shell can still request the pack as a fetch stream.
 	window.fetch = async function (input, init) {
 		const url = typeof input === 'string' ? input : (input && input.url) || String(input);
+		// The template calls fetch(file) with a plain URL. Leave explicit request
+		// options, byte ranges and unrelated origins to native fetch.
+		if (engineRequest && !init && !input?.method && (url === engineRequest.path || url === engineRequest.url)) {
+			return fetchEngine(input, init, engineRequest);
+		}
 		if (!/(^|\/)index\.pck(\?|$)/.test(url)) return realFetch(input, init);
 		let plan;
 		try {

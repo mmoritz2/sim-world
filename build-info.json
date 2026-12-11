@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-market-day",
-  "title": "Willow Bay \u2022 Market day",
+  "build": "2026-12-11-fitting-room",
+  "title": "Willow Bay \u2022 The fitting room",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "641443280b20530b202fc846aece8d2eda328fe8bc27807df6a45e07271899f8",
-  "pck_bytes": 369077120,
+  "pck_sha256": "fddf498f817759d11ee6a278afba78e05090c5cd72404bd578de4c2c9afdf00f",
+  "pck_bytes": 372139876,
   "features": [
+    "Compare your clothes in window light and warm lamplight",
+    "Walk and turn in an outfit before choosing it",
+    "Reuse the web game engine on return visits",
     "Plan supper from the pantry and shop the Bay Market aisles",
     "Watch groceries cross Nora\u2019s scanner, check the running total and take home a packed bag",
     "Meet Grace shopping for produce in Willow Bay",
@@ -113,7 +116,7 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 288130327,
-  "upgrade_transfer_bytes": 1044863,
-  "upgrade_from": "2026-12-11-schoolyard"
+  "pck_transfer_bytes": 290866526,
+  "upgrade_transfer_bytes": 3123019,
+  "upgrade_from": "2026-12-11-market-day"
 }
