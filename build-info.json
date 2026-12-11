@@ -1,10 +1,13 @@
 {
-  "build": "2026-12-11-rain-walk",
-  "title": "Willow Bay \u2022 Town field guide",
+  "build": "2026-12-11-school-gates",
+  "title": "Willow Bay \u2022 After the bell",
   "engine": "Godot 4.7.2",
-  "pck_sha256": "044ca38b162006f60ce2a4606adad1cac7b4ad666e104a0e8dd54518ebfb0b3e",
-  "pck_bytes": 376451068,
+  "pck_sha256": "6e92ae69868aba8ba4e6fe10924735b919023bbf704fb0da2a52c837ae398bae",
+  "pck_bytes": 377146956,
   "features": [
+    "Purpose-built academy and daycare with furnished classrooms and permanent playgrounds",
+    "Family activities, daily conversations and on-foot school pickup",
+    "Childhood footsteps follow the active character animation",
     "Redesigned loading and title screens, pocket phone, adult and childhood HUDs, and a town map with filters and zoom",
     "Landscaped routes use lighter distant tree geometry and the original geometry up close",
     "Commuters open umbrellas in the rain and neighbors share shelter on the promenade",
@@ -87,5 +90,5 @@
     "Faster player sprint, tap-to-sprint, and shorter zombie searches"
   ],
   "online_rooms": "A separate room service is still required.",
-  "pck_transfer_bytes": 290316050
+  "pck_transfer_bytes": 291005720
 }
